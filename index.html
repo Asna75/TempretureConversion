@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <div class="board">
+  <h1>Tempreture Conversion</h1>
+  <input type="text" id="temp" placeholder="enter the Tempreture"><br>
+  <input type="radio" id="CtF">
+  <label for="CtF">celcius ℃ ⇨ farenheit ℉</label> <br>
+   <input type="radio" id="FtC">
+  <label for="FtC">farenheit ℉ ⇨ celcius ℃</label>
+  <br>
+  <button type="button"  onclick="convert()" > Submit</button>
+  <p id="result"></p>
+    </div>
+
+<!-- js -->
+    <script>
+let temp = document.getElementById("temp").value;
+const ctf = document.getElementById("CtF");
+const ftc = document.getElementById("FtC");
+const  result = document.getElementById("result");
+
+
+temp = Number(temp);
+console.log(typeof temp);
+
+function convert(){
+  if(CtF.checked){
+    temp = Number(temp);
+    temp=temp*9/5+32;
+     temps=temp.toFixed(2);
+result.textContent= temps +"  ℉";
+  }
+  else if(FtC.checked){
+    temp = Number(temp);
+    temp=(temp-32)*(5/9);
+    temps=temp.toFixed(2);
+result.textContent=temps +"  ℃";
+  }
+
+}
+
+
+
+  </script>
+
+<!-- css -->
+    <style>
+      body{background-color: rgb(197, 197, 242);}
+      .board{background-color: black;
+      color: white;
+    justify-content: center;
+    max-width: 350px;
+    height: 330px;
+    font-family: Arial, Helvetica, sans-serif;
+    box-shadow: 5px 5px 15px  black ;
+    margin: auto;
+    margin-top: 5%;
+    padding-top: 50px;
+  text-align: center;
+}
+#temp{width: 50%;
+height: 8%;
+margin: 5Px;
+text-align: center;
+
+border-radius: 2px;}
+
+button{background-color: white;
+color: black;
+margin-top: 15px;
+padding: 10px 15px;
+border-radius: 5px;
+cursor: pointer;
+transition: 0.10s;}
+button:hover{background-color: black;
+
+border: 2px solid white;
+color: white;}
+
+#result{font-family: Georgia, 'Times New Roman', Times, serif;
+font-size: 2em;}
+    </style>
+  <script>
+ 
+    </script>
+</body>
+</html>
